@@ -30,7 +30,7 @@ export const InterconnectionChart: React.FC<InterconnectionChartProps> = ({ data
       >
         <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
         <XAxis type="number" stroke="#94a3b8" domain={[0, 20]} tick={{ fill: '#cbd5e1' }} tickFormatter={(value) => `${value}%`} />
-        <YAxis type="category" dataKey="name" stroke="#94a3b8" width={90} tick={{ fill: '#cbd5e1' }} />
+        <YAxis type="category" dataKey="name" stroke="#94a3b8" width={110} tick={{ fill: '#cbd5e1' }} />
         <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(100, 116, 139, 0.1)' }}/>
         <Bar dataKey="value" name="Capacidade Interligada" fill="#22d3ee" barSize={30} />
       </BarChart>

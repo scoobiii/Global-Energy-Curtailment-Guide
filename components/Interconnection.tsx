@@ -28,7 +28,7 @@ export const Interconnection: React.FC<InterconnectionProps> = ({ content }) => 
             {content.status.chartData && (
                 <Card>
                     <h3 className="text-2xl font-bold text-white mb-4 text-center">Estado Atual da Interligação (%)</h3>
-                    <div className="h-64 sm:h-80">
+                    <div className="h-96">
                         <InterconnectionChart data={content.status.chartData} />
                     </div>
                 </Card>

@@ -155,3 +155,34 @@ export interface SectionLink {
     id: string;
     title: string;
 }
+
+export interface CountryDeepDive {
+    name: string;
+    flag: string;
+    curtailmentLevel: string;
+    mainCauses: {
+        icon: JSX.Element;
+        title: string;
+        points: string[];
+    };
+    mitigationStrategies: {
+        icon: JSX.Element;
+        title: string;
+        points: string[];
+    };
+}
+
+export interface ContinentCurtailment {
+  continent: string;
+  curtailment2025: number;
+  curtailment2030: number;
+  demand2025: number;
+  demand2030: number;
+}
+
+export interface CurtailmentByContinentData {
+  id: string;
+  title: string;
+  description: string;
+  chartData: ContinentCurtailment[];
+}

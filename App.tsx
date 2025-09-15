@@ -1,4 +1,3 @@
-
 import React from 'react';
 import {
   curtailmentGuide,
@@ -11,6 +10,8 @@ import { WhatIsCurtailment } from './components/WhatIsCurtailment';
 import { GlossaryTable } from './components/GlossaryTable';
 import { CurtailmentTypes } from './components/CurtailmentTypes';
 import { GlobalSurplus } from './components/GlobalSurplus';
+import { CurtailmentByContinent } from './components/CurtailmentByContinent';
+import { CountryDeepDives } from './components/CountryDeepDives';
 import { Interconnection } from './components/Interconnection';
 import { CriticalQuestions } from './components/CriticalQuestions';
 import { Solutions } from './components/Solutions';
@@ -48,6 +49,14 @@ const App: React.FC = () => {
 
         <Section id={curtailmentGuide.surplus.id} title={curtailmentGuide.surplus.title}>
           <GlobalSurplus content={curtailmentGuide.surplus.content} />
+        </Section>
+
+        <Section id={curtailmentGuide.curtailmentByContinent.id} title={curtailmentGuide.curtailmentByContinent.title}>
+          <CurtailmentByContinent data={curtailmentGuide.curtailmentByContinent} />
+        </Section>
+        
+        <Section id={curtailmentGuide.countryDeepDives.id} title={curtailmentGuide.countryDeepDives.title}>
+          <CountryDeepDives countries={curtailmentGuide.countryDeepDives.data} />
         </Section>
 
         <Section id={curtailmentGuide.interconnection.id} title={curtailmentGuide.interconnection.title}>

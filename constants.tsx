@@ -14,7 +14,9 @@ import type {
   StrategyPhase,
   Scenario,
   BrazilOpportunity,
-  SectionLink
+  SectionLink,
+  CountryDeepDive,
+  CurtailmentByContinentData
 } from './types';
 
 export const sections: SectionLink[] = [
@@ -22,6 +24,8 @@ export const sections: SectionLink[] = [
     { id: 'glossary', title: 'Glossário' },
     { id: 'types', title: 'Tipos' },
     { id: 'surplus', title: 'Excedente' },
+    { id: 'continent-curtailment', title: 'Continentes' },
+    { id: 'country-deep-dives', title: 'Deep Dives' },
     { id: 'interconnection', title: 'Interligação' },
     { id: 'questions', title: 'Perguntas' },
     { id: 'solutions', title: 'Soluções' },
@@ -127,22 +131,114 @@ export const curtailmentGuide = {
         }
     } as SurplusData,
   },
+  curtailmentByContinent: {
+    id: 'continent-curtailment',
+    title: 'Curtailment vs. Demanda por Continente (TWh)',
+    description: 'Projeções de energia renovável desperdiçada (curtailment) em contraste com a demanda total de energia. A Ásia lidera em ambos, mostrando a escala do desafio e da oportunidade.',
+    chartData: [
+        { continent: 'Ásia', curtailment2025: 150, curtailment2030: 1200, demand2025: 14000, demand2030: 18000 },
+        { continent: 'Europa', curtailment2025: 120, curtailment2030: 950, demand2025: 4000, demand2030: 4200 },
+        { continent: 'América do N.', curtailment2025: 90, curtailment2030: 800, demand2025: 5500, demand2030: 6000 },
+        { continent: 'América do Sul', curtailment2025: 30, curtailment2030: 250, demand2025: 1500, demand2030: 1800 },
+        { continent: 'Oceania', curtailment2025: 20, curtailment2030: 150, demand2025: 300, demand2030: 350 },
+        { continent: 'África', curtailment2025: 10, curtailment2030: 100, demand2025: 1000, demand2030: 1300 },
+    ]
+  } as CurtailmentByContinentData,
+  countryDeepDives: {
+    id: 'country-deep-dives',
+    title: 'Deep Dives por País',
+    data: [
+      {
+        name: 'Alemanha',
+        flag: '🇩🇪',
+        curtailmentLevel: '9.4 TWh em 2024',
+        mainCauses: {
+            icon: <>📉</>,
+            title: 'Causas Principais',
+            points: [
+                'Congestionamento da rede Norte-Sul',
+                'Excesso de geração eólica no Mar do Norte',
+                'Demanda negativa em feriados',
+            ],
+        },
+        mitigationStrategies: {
+            icon: <>📈</>,
+            title: 'Estratégias de Mitigação',
+            points: [
+                'Expansão da rede (SuedLink)',
+                'Leilões de curtailment remunerado (Redispatch 2.0)',
+                'Incentivos a eletrolisadores para H2',
+            ],
+        },
+      },
+      {
+        name: 'Estados Unidos',
+        flag: '🇺🇸',
+        curtailmentLevel: '~5 TWh em 2024 (principalmente CA, TX)',
+        mainCauses: {
+            icon: <>📉</>,
+            title: 'Causas Principais',
+            points: [
+                'Curva do Pato na Califórnia (excesso solar)',
+                'Congestionamento de transmissão no Texas (eólica)',
+                'Falta de mercado inter-regional robusto',
+            ],
+        },
+        mitigationStrategies: {
+            icon: <>📈</>,
+            title: 'Estratégias de Mitigação',
+            points: [
+                'Instalação massiva de BESS (Baterias)',
+                'Incentivos fiscais (Inflation Reduction Act - IRA)',
+                'Melhora do planejamento de transmissão (FERC Order 1000)',
+            ],
+        },
+      },
+      {
+        name: 'Brasil',
+        flag: '🇧🇷',
+        curtailmentLevel: 'Projeção de 20% (solar) e 10% (eólica) até 2029',
+        mainCauses: {
+            icon: <>📉</>,
+            title: 'Causas Principais',
+            points: [
+                'Expansão solar centralizada mais rápida que a rede',
+                'Excesso de geração no Nordeste longe dos centros de carga',
+                '"Geração Invisível" da Geração Distribuída (GD)',
+            ],
+        },
+        mitigationStrategies: {
+            icon: <>📈</>,
+            title: 'Estratégias de Mitigação',
+            points: [
+                'Leilões de reserva de capacidade',
+                'Projetos de armazenamento por hidrelétricas reversíveis',
+                'Debate sobre remuneração da GD e sinais de preço',
+            ],
+        },
+      },
+    ] as CountryDeepDive[],
+  },
   interconnection: {
       id: 'interconnection',
       title: 'Interligação Global: Limitada mas Crescente',
       content: {
           status: {
-              title: 'Estado Atual',
+              title: 'Estado Atual por Continente',
               points: [
-                  'Europa: ~15% da capacidade interligada',
-                  'América do Norte: ~10% interligada regionalmente',
-                  'Ásia: Projetos piloto China-Mongólia-Rússia',
-                  'Global: <1% verdadeiramente interligado',
+                  'Europa lidera com ~15% da capacidade interligada, mas a conectividade varia muito.',
+                  'América do Norte tem boa interligação regional (~10%), mas pouca entre EUA, Canadá e México.',
+                  'Ásia está expandindo rapidamente com projetos liderados pela China, mas parte de uma base baixa (~8%).',
+                  'América do Sul, África e Oceania possuem as redes menos integradas, representando grandes oportunidades.',
               ],
               chartData: [
                   { name: 'Europa', value: 15 },
                   { name: 'América do N.', value: 10 },
-                  { name: 'Global', value: 1 },
+                  { name: 'Ásia', value: 8 },
+                  { name: 'América do Sul', value: 7 },
+                  { name: 'África', value: 4 },
+                  { name: 'Oceania', value: 2 },
+                  { name: 'Média Global', value: 1 },
               ],
           },
           limitations: {
